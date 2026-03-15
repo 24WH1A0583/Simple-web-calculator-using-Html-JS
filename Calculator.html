@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Calculator</title>
+</head>
+
+<body>
+
+<div style="text-align:center">
+
+<form>
+
+<div>
+<label>Enter 1 number: </label>
+<input type="text" id="num1">
+</div>
+
+<div>
+<label>Enter 2 number: </label>
+<input type="text" id="num2">
+</div>
+
+<div>
+<label>Select any one operation:</label>
+</div>
+
+<div>
+<input type="button" value="+" onclick="calc('+')">
+<input type="button" value="-" onclick="calc('-')">
+<input type="button" value="x" onclick="calc('x')">
+<input type="button" value="/" onclick="calc('/')">
+
+<h4 id="ResultID">Result:</h4>
+</div>
+
+</form>
+
+</div>
+
+<script>
+
+function calc(operator){
+
+    let n1 = parseInt(document.getElementById("num1").value);
+    let n2 = parseInt(document.getElementById("num2").value);
+
+    if (isNaN(n1) || isNaN(n2)) {
+        alert("Please enter valid numbers");
+        return;
+    }
+
+    let result;
+
+    switch(operator){
+
+        case '+':
+            result = "The sum is: " + (n1 + n2);
+            break;
+
+        case '-':
+            result = "The difference is: " + (n1 - n2);
+            break;
+
+        case 'x':
+            result = "The product is: " + (n1 * n2);
+            break;
+
+        case '/':
+            if (n2 === 0) {
+                result = "Cannot divide by 0";
+            } else {
+                result = "The quotient is: " + (n1 / n2);
+            }
+            break;
+
+        default:
+            result = "Invalid operation";
+    }
+
+    document.getElementById("ResultID").innerHTML = result;
+}
+
+</script>
+
+</body>
+</html>
